@@ -10,20 +10,6 @@ export type RecommendedVideo = {
 // Curated educational videos. YouTube embeds load only after a visitor chooses a video.
 export const recommendedVideos: RecommendedVideo[] = [
   {
-    id: "JGSXq8tttKw",
-    channel: "Od Adama po Z",
-    language: "sk",
-    title: { sk: "Od Lobotómie k Ritalinu: Temná a fascinujúca história a liečba ADHD", en: "From Lobotomy to Ritalin: The Dark and Fascinating History and Treatment of ADHD" },
-    topic: { sk: "História ADHD", en: "ADHD history" },
-  },
-  {
-    id: "mBQ4x-E2EQ4",
-    channel: "Od Adama po Z",
-    language: "sk",
-    title: { sk: "ADHD mozog", en: "The ADHD Brain" },
-    topic: { sk: "Slovenské video", en: "Slovak video" },
-  },
-  {
     id: "_x2w23CL0a0",
     channel: "Petr Ludwig · Deep Talks",
     language: "cs",
