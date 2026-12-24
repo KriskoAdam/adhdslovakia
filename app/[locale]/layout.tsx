@@ -77,6 +77,11 @@ export default async function RootLayout({
           name="google-adsense-account"
           content="ca-pub-6150590591009223"
         />
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6150590591009223"
+          crossOrigin="anonymous"
+        />
 
       </head>
 
