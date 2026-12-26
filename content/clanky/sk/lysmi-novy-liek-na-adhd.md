@@ -1,6 +1,6 @@
 ---
 title: 'Lysmi: nový liek na ADHD, ktorý sa v tele mení na účinnú látku'
-date: 27.12.2026
+date: 26.12.2026
 category: "medications"
 excerpt: 'Lysmi obsahuje lisdexamfetamín, účinnú látku známu z lieku Elvanse. Vysvetľujeme, ako funguje, pre koho je určený, aké má riziká a prečo patrí len do rúk špecialistu.'
 readTime: 7 min čítania

@@ -1,6 +1,6 @@
 ---
 title: 'Lysmi: A New ADHD Medication That Activates Inside the Body'
-date: 27.12.2026
+date: 26.12.2026
 category: "medications"
 excerpt: 'Lysmi contains lisdexamfetamine, the active substance known from Elvanse. We explain how it works, who it is for, what the risks are, and why it belongs in specialist hands only.'
 readTime: '7 min read'
