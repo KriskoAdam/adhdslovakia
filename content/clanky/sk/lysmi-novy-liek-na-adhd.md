@@ -64,6 +64,18 @@ Na Slovensku sa pri ADHD používajú napríklad metylfenidátové lieky, atomox
 
 Pre niektorých pacientov, ktorým metylfenidát nepomohol dostatočne alebo im spôsoboval výrazné nežiaduce účinky, môže byť ďalšou možnosťou. Pre iných bude vhodnejší nestimulant alebo iný režim. Rozhodnutie nikdy nemá vychádzať len z toho, že liek je „nový“.
 
+## Lysmi alebo Livizux: aký je medzi nimi rozdiel?
+
+Krátka odpoveď: v účinnej látke žiadny. **Lysmi aj Livizux obsahujú lisdexamfetamín** v rovnakých silách **20 až 70 mg** a obe sú tvrdé kapsuly užívané raz denne. Rozdiel je vo výrobcovi a obchodnom názve: Livizux vyrába **Egis**, Lysmi **Neuraxpharm**. Lysmi je generikum, pri ktorom sa preukázala bioekvivalencia s referenčným liekom Elvanse. Pomocné látky a vzhľad kapsúl sa môžu líšiť, preto pri alergii na pomocné látky rozhoduje príbalový leták konkrétneho lieku. Prepnutie medzi nimi má vždy potvrdiť predpisujúci lekár.
+
+### Cena a úhrada poisťovňou
+
+Pri Livizuxe sa v slovenských databázach uvádzajú odlišné čísla podľa toho, čo presne zobrazujú. Maximálna cena balenia 30 kapsúl sa uvádza **43,65 €**, úhrada poisťovne **24,96 €** a doplatok pacienta **18,69 €**; iný prehľad uvádza cenu balenia **62,34 €** pri rovnakom doplatku 18,69 €. Rozhodujúca je vždy suma, ktorú vám povie lekáreň pri konkrétnom predpise.
+
+Úhrada Livizuxu z verejného zdravotného poistenia platí pre **deti a adolescentov od 6 do 18 rokov**, u ktorých bola liečba metylfenidátom klinicky nedostatočná. Dospelí si ho vo väčšine prípadov hradia sami, výnimkou môže byť pokračujúca liečba začatá pred dovŕšením 18 rokov.
+
+Pri Lysmi zatiaľ **cena ani podmienky úhrady na Slovensku nie sú verejne potvrdené**. V databáze ADC.sk má Lysmi pridelené kódy s označením 1/2027, čo naznačuje zaradenie od januára 2027, oficiálny kategorizačný zoznam s cenou a úhradou sme však zatiaľ nenašli. Dá sa očakávať podobný režim ako pri Livizuxe, sľúbiť to však nemožno. Článok aktualizujeme, keď budú údaje oficiálne zverejnené.
+
 ## Čo si z toho odniesť?
 
 Lysmi prináša na európsky trh generickú verziu lisdexamfetamínu, teda ďalšiu možnosť liečby ADHD pre deti od 6 rokov po nedostatočnej odpovedi na metylfenidát a pre dospelých s príznakmi od detstva. Jeho výhodou je dlhodobý účinok po jednej rannej kapsule a postupná aktivácia v krvi. Nevýhodou zostávajú typické riziká stimulantov, nutnosť sledovania srdca, tlaku, spánku, hmotnosti a psychického stavu a prísny predpisový režim.

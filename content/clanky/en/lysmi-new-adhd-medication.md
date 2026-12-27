@@ -64,6 +64,18 @@ In Slovakia, ADHD treatments include methylphenidate medicines, atomoxetine and 
 
 For some patients whom methylphenidate did not help enough, or who had significant side effects, it may be another option. For others, a non-stimulant or a different regimen will be more suitable. The decision should never be based only on a medicine being "new".
 
+## Lysmi or Livizux: What Is the Difference?
+
+The short answer: none in the active substance. **Both Lysmi and Livizux contain lisdexamfetamine** in the same strengths, **20 to 70 mg**, as hard capsules taken once daily. The difference is the manufacturer and brand name: Livizux is made by **Egis**, Lysmi by **Neuraxpharm**. Lysmi is a generic shown to be bioequivalent to the reference medicine Elvanse. Excipients and capsule appearance may differ, so if you have an excipient allergy, the specific product leaflet decides. Any switch between them should be confirmed by the prescribing doctor.
+
+### Price and Insurance Reimbursement in Slovakia
+
+Slovak databases show different Livizux figures depending on what exactly they display. The maximum price of a 30-capsule pack is listed as **€43.65**, with insurer reimbursement of **€24.96** and a patient co-payment of **€18.69**; another overview lists a pack price of **€62.34** with the same €18.69 co-payment. The amount your pharmacy quotes for your specific prescription is what counts.
+
+Livizux reimbursement from public health insurance applies to **children and adolescents aged 6 to 18** whose methylphenidate treatment was clinically inadequate. Adults mostly pay for it themselves; continued treatment started before age 18 may be an exception.
+
+For Lysmi, **the Slovak price and reimbursement conditions are not yet publicly confirmed**. The ADC.sk database lists Lysmi codes marked 1/2027, suggesting inclusion from January 2027, but we have not yet found an official categorisation list with its price and reimbursement. A similar regime to Livizux can be expected, but it cannot be promised. We will update this article once the figures are officially published.
+
 ## The Bottom Line
 
 Lysmi brings a generic version of lisdexamfetamine to the European market, another ADHD treatment option for children aged 6 and older after an inadequate response to methylphenidate, and for adults with symptoms since childhood. Its advantage is a long-lasting effect after one morning capsule and gradual activation in the blood. Its drawbacks remain the typical stimulant risks, the need to monitor heart, blood pressure, sleep, weight and mental state, and a strict prescription regime.
