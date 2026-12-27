@@ -17,6 +17,7 @@ export type ArticleMeta = {
   excerpt: string;
   readTime: string;
   coverImage?: string;
+  ogImage?: string;
   translationKey: string;
 };
 
