@@ -61,12 +61,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: article.title,
       description: article.excerpt,
-      images: article.coverImage ? [article.coverImage] : [],
+      images: article.ogImage ? [{ url: article.ogImage, width: 1200, height: 630, alt: article.title }] : article.coverImage ? [article.coverImage] : [],
       type: "article",
       url: `https://www.adhdslovakia.eu/${locale}/clanky/${slug}`,
       locale: locale === "sk" ? "sk_SK" : "en_US",
     },
-    twitter: { card: "summary_large_image", title: article.title, description: article.excerpt, images: article.coverImage ? [article.coverImage] : [] },
+    twitter: { card: "summary_large_image", title: article.title, description: article.excerpt, images: article.ogImage ? [article.ogImage] : article.coverImage ? [article.coverImage] : [] },
   };
 }
 

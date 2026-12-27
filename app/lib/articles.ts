@@ -72,6 +72,7 @@ export function getAllArticles(locale: Locale): ArticleMeta[] {
       excerpt: data.excerpt ?? "",
       readTime: data.readTime ?? "",
       coverImage: data.coverImage ?? "",
+      ogImage: data.ogImage ?? "",
       translationKey: data.translationKey ?? "",
     };
   });
@@ -108,6 +109,7 @@ export async function getArticleBySlug(
     excerpt: data.excerpt ?? "",
     readTime: data.readTime ?? "",
     coverImage: data.coverImage ?? "",
+      ogImage: data.ogImage ?? "",
     translationKey: data.translationKey ?? "",
     contentHtml,
   };

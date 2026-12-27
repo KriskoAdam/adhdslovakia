@@ -5,6 +5,7 @@ category: "medications"
 excerpt: 'Lysmi obsahuje lisdexamfetamín, účinnú látku známu z lieku Elvanse. Vysvetľujeme, ako funguje, pre koho je určený, aké má riziká a prečo patrí len do rúk špecialistu.'
 readTime: 7 min čítania
 coverImage: /images/lysmi-kapsuly.svg
+ogImage: /api/og/lysmi
 translationKey: "lysmi-adhd-medication"
 ---
 

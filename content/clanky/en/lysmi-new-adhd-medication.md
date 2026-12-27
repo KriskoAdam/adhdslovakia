@@ -5,6 +5,7 @@ category: "medications"
 excerpt: 'Lysmi contains lisdexamfetamine, the active substance known from Elvanse. We explain how it works, who it is for, what the risks are, and why it belongs in specialist hands only.'
 readTime: '7 min read'
 coverImage: /images/lysmi-kapsuly.svg
+ogImage: /api/og/lysmi
 translationKey: "lysmi-adhd-medication"
 ---
 
