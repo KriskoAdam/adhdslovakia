@@ -43,3 +43,6 @@ next-env.d.ts
 node_modules
 .env
 tina/__generated__content/clanky/sk-backup/
+
+public/images/lysmi-og.png
+public/admin-icon.png

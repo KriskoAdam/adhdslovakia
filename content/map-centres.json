@@ -1,0 +1,531 @@
+[
+  {
+    "id": "trea",
+    "city": "Bratislava",
+    "regionId": 1,
+    "serviceMode": "inPerson",
+    "insuranceType": "selfPay",
+    "title": "TREA – ambulancia klinickej psychológie",
+    "address": "Kadnárova 15, Bratislava",
+    "audience": "both",
+    "price": {
+      "sk": "180 € deti · 450 € dospelí",
+      "en": "€180 children · €450 adults"
+    },
+    "insurance": {
+      "sk": "Samoplatcovská služba",
+      "en": "Self-pay service"
+    },
+    "details": {
+      "sk": "Klinická psychologická diagnostika ADHD pre deti aj dospelých. Poskytovateľ uvádza, že odporúčanie od lekára netreba.",
+      "en": "Clinical psychological ADHD assessment for children and adults. The provider says a doctor's referral is not required."
+    },
+    "href": "https://trea.sk/adhd-diagnostika",
+    "phone": "+421903575990",
+    "email": "info@trea.sk",
+    "sourceLabel": {
+      "sk": "ADHD diagnostika a cenník",
+      "en": "ADHD assessment and pricing"
+    },
+    "coordinates": [
+      48.1981068,
+      17.1404958
+    ]
+  },
+  {
+    "id": "inmea",
+    "city": "Bratislava",
+    "regionId": 1,
+    "serviceMode": "inPerson",
+    "insuranceType": "unknown",
+    "title": "Inmea – klinická psychológia",
+    "address": "Zdravotné stredisko Záporožská, Záporožská 12, Bratislava",
+    "audience": "both",
+    "price": {
+      "sk": "300 € · správa pre psychiatra 20 €",
+      "en": "€300 · psychiatrist report €20"
+    },
+    "insurance": {
+      "sk": "Úhradu poisťovňou si overte",
+      "en": "Check reimbursement with the provider/insurer"
+    },
+    "details": {
+      "sk": "Komplexné psychodiagnostické vyšetrenie ADHD pre adolescentov a dospelých. Psychologické vyšetrenie môže slúžiť ako podklad pre psychiatra. Telefón je kontakt na zdravotné stredisko, kde sa pracovisko nachádza.",
+      "en": "Comprehensive psychological ADHD assessment for adolescents and adults. The psychological assessment can provide supporting information for a psychiatrist. The phone number reaches the health centre where the clinic is located."
+    },
+    "href": "https://www.inmea.sk/",
+    "phone": "+421263811219",
+    "sourceLabel": {
+      "sk": "Diagnostika a cenník",
+      "en": "Assessment and pricing"
+    },
+    "coordinates": [
+      48.1263408,
+      17.0971513
+    ]
+  },
+  {
+    "id": "szu",
+    "city": "Bratislava",
+    "regionId": 1,
+    "serviceMode": "inPerson",
+    "insuranceType": "selfPay",
+    "title": "Ambulancia klinickej psychológie SZU",
+    "address": "Poliklinika SZU, Limbová 12–14, Bratislava",
+    "audience": "both",
+    "price": {
+      "sk": "215 € za komplexné vyšetrenie ADHD u dospelých",
+      "en": "€215 for comprehensive adult ADHD assessment"
+    },
+    "insurance": {
+      "sk": "Nie je zmluvným partnerom poisťovní",
+      "en": "Not contracted with health insurers"
+    },
+    "details": {
+      "sk": "Ambulancia uvádza komplexnú psychodiagnostiku ADHD pre adolescentov od 13 rokov a dospelých. Cenník platný od 1. 9. 2026 uvádza cenu pre dospelých.",
+      "en": "The clinic lists comprehensive ADHD psychological assessment for adolescents aged 13+ and adults. Its price list, effective 1 September 2026, gives the adult price."
+    },
+    "href": "https://eszu.sk/ambulancie/a-k-p/",
+    "phone": "+421259370862",
+    "email": "andrea.hraskova@szu.sk",
+    "sourceLabel": {
+      "sk": "ADHD vyšetrenie a cenník ambulancie",
+      "en": "ADHD assessment and clinic price list"
+    },
+    "coordinates": [
+      48.1678978,
+      17.0890624
+    ]
+  },
+  {
+    "id": "salvus",
+    "city": "Bratislava",
+    "regionId": 1,
+    "serviceMode": "inPerson",
+    "insuranceType": "unknown",
+    "title": "Salvus cez ksebe – psychodiagnostika ADHD",
+    "address": "Zdravotnícke centrum Salvus, Komárnická 11, Bratislava",
+    "audience": "adults",
+    "price": {
+      "sk": "650 € · interpretačné stretnutie 90 € navyše",
+      "en": "€650 · optional interpretation session €90"
+    },
+    "insurance": {
+      "sk": "Úhradu poisťovňou si overte",
+      "en": "Check reimbursement with the provider/insurer"
+    },
+    "details": {
+      "sk": "Vyšetrenie pre dospelých od 18 rokov zahŕňa klinické interview, testovanie a správu. Poskytovateľ výslovne uvádza, že nejde o finálnu psychiatrickú diagnózu; správa slúži ako podklad pre psychiatra.",
+      "en": "Assessment for adults aged 18+ includes a clinical interview, testing and a report. The provider states this is not a final psychiatric diagnosis; the report supports a psychiatrist's assessment."
+    },
+    "href": "https://www.ksebe.sk/adhd-testovanie",
+    "phone": "+421948360360",
+    "email": "salvus@salvus.sk",
+    "sourceLabel": {
+      "sk": "Rozsah, vek a cena",
+      "en": "Scope, age and price"
+    },
+    "coordinates": [
+      48.1582298,
+      17.1560762
+    ]
+  },
+  {
+    "id": "calma",
+    "city": "Bratislava",
+    "regionId": 1,
+    "serviceMode": "inPerson",
+    "insuranceType": "unknown",
+    "title": "Klinika Calma – diagnostika ADHD dospelých",
+    "address": "Zochova 6–8, Bratislava",
+    "audience": "adults",
+    "price": {
+      "sk": "179 € úvodné vyšetrenie; celková cena podľa ďalších krokov",
+      "en": "€179 initial assessment; total depends on further steps"
+    },
+    "insurance": {
+      "sk": "Úhradu poisťovňou si overte",
+      "en": "Check reimbursement with the provider/insurer"
+    },
+    "details": {
+      "sk": "Klinika opisuje diagnostický proces dospelých ADHD ako viacstupňový. Neuropsychologické vyšetrenie sa účtuje samostatne (139 €); celková cena závisí od odporúčaného rozsahu.",
+      "en": "The clinic describes adult ADHD assessment as a multi-step process. Neuropsychological testing is priced separately (€139); the total depends on the recommended scope."
+    },
+    "href": "https://klinikacalma.sk/dospeli/adhd-u-dospelych/",
+    "phone": "+421221012310",
+    "email": "info@klinikacalma.sk",
+    "sourceLabel": {
+      "sk": "Postup a jednotlivé ceny",
+      "en": "Assessment process and fees"
+    },
+    "coordinates": [
+      48.145991,
+      17.1026957
+    ]
+  },
+  {
+    "id": "narnia",
+    "city": "Prešov",
+    "regionId": 7,
+    "serviceMode": "inPerson",
+    "insuranceType": "unknown",
+    "title": "Centrum Narnia – ADHD vyšetrenie si overte",
+    "address": "Bayerova 1A, Prešov",
+    "audience": "youngPeople",
+    "price": {
+      "sk": "Cenu ADHD vyšetrenia si overte",
+      "en": "Confirm the ADHD assessment fee"
+    },
+    "insurance": {
+      "sk": "Úhradu ADHD vyšetrenia si potvrďte",
+      "en": "Confirm ADHD assessment coverage"
+    },
+    "details": {
+      "sk": "Zverejnená stránka sa venuje vyšetreniu ADOS-2 a ambulancii klinickej psychológie, nie výslovne diagnostike ADHD. Pred objednaním si potvrďte, či ambulancia vykonáva ADHD vyšetrenie a aký je jeho doplatok.",
+      "en": "The linked page describes ADOS-2 and clinical psychology services, not ADHD assessment specifically. Confirm whether the clinic offers ADHD assessment and what the co-payment is before booking."
+    },
+    "href": "https://centrumnarnia.sk/nase-aktivity/ambulancia-klinickej-psychologie-ados-2/",
+    "phone": "+421950418604",
+    "email": "pomoc@centrumnarnia.sk",
+    "sourceLabel": {
+      "sk": "Služby a kontakt ambulancie",
+      "en": "Clinic services and contact"
+    },
+    "coordinates": [
+      48.9920027,
+      21.2482275
+    ]
+  },
+  {
+    "id": "psychologia-nitra",
+    "city": "Nitra",
+    "regionId": 4,
+    "serviceMode": "inPerson",
+    "insuranceType": "contracted",
+    "title": "Ambulancia klinickej psychológie Nitra",
+    "address": "Pivovarská 1, Nitra",
+    "audience": "youngPeople",
+    "price": {
+      "sk": "Cenu ADHD vyšetrenia si potvrďte v ambulancii",
+      "en": "Confirm the ADHD assessment fee with the clinic"
+    },
+    "insurance": {
+      "sk": "Zmluvná VšZP, Dôvera a Union; úhradu ADHD výkonu si overte",
+      "en": "Contracts with VšZP, Dôvera and Union; confirm coverage for ADHD assessment"
+    },
+    "details": {
+      "sk": "Ambulancia uvádza klinicko-psychologickú prácu s deťmi s poruchou pozornosti a hyperaktivitou (ADHD/ADD) a komplexné psychologické vyšetrenia. Overte si, či konkrétne vyšetrenie zodpovedá vašej potrebe.",
+      "en": "The clinic lists clinical psychology for children with attention deficit and hyperactivity (ADHD/ADD) and comprehensive psychological assessments. Confirm that its specific assessment matches your needs."
+    },
+    "href": "https://psychologianitra.sk/kontakt",
+    "phone": "+421907154449",
+    "email": "ambulancia.zatkova@psychologianitra.sk",
+    "sourceLabel": {
+      "sk": "Služby a diagnostika",
+      "en": "Services and assessment"
+    },
+    "coordinates": [
+      48.2997705,
+      18.081839
+    ]
+  },
+  {
+    "id": "psycherhesis",
+    "city": "Trenčín",
+    "regionId": 3,
+    "serviceMode": "inPerson",
+    "insuranceType": "contracted",
+    "title": "PsycheRhesis – klinická psychológia",
+    "address": "Poliklinika JUH, Halalovka 63, Trenčín",
+    "audience": "youngPeople",
+    "price": {
+      "sk": "Psychologické vyšetrenie 40 €/hod. · posudok 15–30 €",
+      "en": "Psychological assessment €40/hour · report €15–30"
+    },
+    "insurance": {
+      "sk": "Zmluvný partner Dôvery; úhradu si potvrďte",
+      "en": "Contracted with Dôvera; confirm coverage"
+    },
+    "details": {
+      "sk": "Ambulancia uvádza psychodiagnostiku poruchy aktivity a pozornosti (ADHD) u detí. Cena a poistné krytie sa môžu líšiť podľa účelu vyšetrenia.",
+      "en": "The clinic lists psychodiagnostic assessment of activity and attention disorder (ADHD) in children. Fees and insurance coverage may depend on the purpose of the assessment."
+    },
+    "href": "https://www.psycherhesis.sk/sluzby.html",
+    "phone": "+421903830268",
+    "email": "petra.durkechova@gmail.com",
+    "sourceLabel": {
+      "sk": "Diagnostika ADHD a cenník",
+      "en": "ADHD assessment and pricing"
+    },
+    "coordinates": [
+      48.870985,
+      18.0483865
+    ]
+  },
+  {
+    "id": "vrabec",
+    "city": null,
+    "regionId": null,
+    "serviceMode": "online",
+    "insuranceType": "unknown",
+    "title": "Vrabec.Care – podpora pre dospelých s ADHD",
+    "address": "Online pre dospelých; sídlo v Banskej Bystrici",
+    "audience": "adults",
+    "price": {
+      "sk": "Cena na stránke nie je zverejnená",
+      "en": "Price not published on the website"
+    },
+    "insurance": {
+      "sk": "Poistné krytie na stránke nie je uvedené",
+      "en": "Insurance coverage not stated on the website"
+    },
+    "details": {
+      "sk": "Online podpora a služby pre dospelých s ADHD. Web neuvádza, že by išlo o diagnostické vyšetrenie; pred objednaním si overte dostupné služby a cenu.",
+      "en": "Online support and services for adults with ADHD. The website does not identify this as a diagnostic assessment; confirm available services and fees before booking."
+    },
+    "href": "https://vrabec.care/",
+    "email": "info@vrabec.care",
+    "sourceLabel": {
+      "sk": "Služby a kontakt",
+      "en": "Services and contact"
+    },
+    "coordinates": null
+  },
+  {
+    "id": "community-psyche-educa",
+    "city": "Bratislava",
+    "regionId": 1,
+    "serviceMode": "inPerson",
+    "insuranceType": "unknown",
+    "title": "Psyche Educa – klinická psychológia",
+    "address": "Račianska 64D, Bratislava",
+    "audience": "adults",
+    "phone": "+421907711543",
+    "email": "info@psycheeduca.sk",
+    "href": "https://sluzby.psycheeduca.sk/index.php/kontakt",
+    "price": {
+      "sk": "Aktuálny cenník si overte na pracovisku",
+      "en": "Confirm current fees with the provider"
+    },
+    "insurance": {
+      "sk": "Úhradu si overte u pracoviska a poisťovne",
+      "en": "Confirm coverage with the provider and insurer"
+    },
+    "details": {
+      "sk": "Ambulancia klinickej psychológie. Konkrétny rozsah ADHD diagnostiky a termíny si potvrďte priamo pri objednaní.",
+      "en": "Clinical psychology practice. Confirm the scope of ADHD assessment and appointment availability directly when booking."
+    },
+    "sourceLabel": {
+      "sk": "Web a kontakt pracoviska",
+      "en": "Provider website and contact"
+    },
+    "origin": "community",
+    "coordinates": [
+      48.1779764,
+      17.1298564
+    ]
+  },
+  {
+    "id": "community-ad-clinic",
+    "city": "Bratislava",
+    "regionId": 1,
+    "serviceMode": "inPerson",
+    "insuranceType": "unknown",
+    "title": "AD CLINIC – ADHD službu si overte",
+    "address": "Poliklinika Tehelná, Tehelná 26, Bratislava",
+    "audience": "adults",
+    "phone": "+421945506507",
+    "email": "info@adclinic.sk",
+    "href": "https://adclinic.sk/kontakt",
+    "price": {
+      "sk": "Aktuálnu cenu si overte u pracoviska",
+      "en": "Confirm the current fee with the provider"
+    },
+    "insurance": {
+      "sk": "Úhradu si overte u pracoviska a poisťovne",
+      "en": "Confirm coverage with the provider and insurer"
+    },
+    "details": {
+      "sk": "AD CLINIC poskytuje zdravotnú starostlivosť v oblasti závislostí. ADHD diagnostika nie je na ich webe potvrdená; kontakt slúži na overenie tipu.",
+      "en": "AD CLINIC provides addiction-related care. ADHD assessment is not confirmed on its website; use the contact to check this lead."
+    },
+    "sourceLabel": {
+      "sk": "Web a kontakt pracoviska",
+      "en": "Provider website and contact"
+    },
+    "origin": "community",
+    "coordinates": [
+      48.1644395,
+      17.1286833
+    ]
+  },
+  {
+    "id": "community-mentart",
+    "city": "Bratislava",
+    "regionId": 1,
+    "serviceMode": "inPerson",
+    "insuranceType": "contracted",
+    "title": "MentART – psychiatrická ambulancia",
+    "address": "Zdravotné stredisko, Pohraničníkov 699, Bratislava–Rusovce",
+    "audience": "adults",
+    "email": "rusovce@mentart.sk",
+    "href": "https://www.mentart.sk/ambulancia/",
+    "price": {
+      "sk": "Cenník si overte u ambulancie",
+      "en": "Confirm fees with the clinic"
+    },
+    "insurance": {
+      "sk": "Web uvádza zmluvy s VšZP, Dôvera a Union; ADHD výkon si overte",
+      "en": "Website lists VšZP, Dôvera and Union contracts; confirm ADHD coverage"
+    },
+    "details": {
+      "sk": "Ambulancia poskytuje psychiatrickú starostlivosť pre dospelých aj deti. Web neuvádza ADHD diagnostiku ako konkrétnu službu.",
+      "en": "The clinic provides psychiatric care for adults and children. Its website does not list ADHD assessment as a specific service."
+    },
+    "sourceLabel": {
+      "sk": "Web a kontakt pracoviska",
+      "en": "Provider website and contact"
+    },
+    "origin": "community",
+    "coordinates": [
+      48.05072,
+      17.14997
+    ]
+  },
+  {
+    "id": "community-gerin",
+    "city": "Svätý Jur",
+    "regionId": 1,
+    "serviceMode": "inPerson",
+    "insuranceType": "contracted",
+    "title": "GERIN – psychiatrická ambulancia",
+    "address": "Muškátová 2042/2, Svätý Jur",
+    "audience": "adults",
+    "phone": "+421220744160",
+    "email": "ambulancia@psychiaterprevas.sk",
+    "href": "https://www.e-vuc.sk/bsk/zdravotnictvo/ambulantne-zdravotnicke-zariadenia/pezinok/psychiatricka-ambulancia-svaty-jur-gerin.html?page_id=143522",
+    "price": {
+      "sk": "Cenu ADHD vyšetrenia si overte",
+      "en": "Confirm ADHD assessment fees"
+    },
+    "insurance": {
+      "sk": "Zmluvná VšZP, Dôvera a Union; výkon si overte",
+      "en": "Contracts with VšZP, Dôvera and Union; confirm coverage"
+    },
+    "details": {
+      "sk": "Oficiálny zdravotnícky register uvádza psychiatrickú ambulanciu a zmluvy s poisťovňami. ADHD diagnostiku ani cenu sa nepodarilo potvrdiť na oficiálnom webe — overte si ich telefonicky.",
+      "en": "The official health register lists a psychiatric clinic and insurer contracts. ADHD assessment and its price could not be confirmed on an official website; please ask by phone."
+    },
+    "sourceLabel": {
+      "sk": "Zdravotnícky register a kontakt",
+      "en": "Health register and contact"
+    },
+    "origin": "community",
+    "coordinates": [
+      48.25446,
+      17.22058
+    ]
+  },
+  {
+    "id": "community-misanicova",
+    "city": "Bratislava",
+    "regionId": 1,
+    "serviceMode": "inPerson",
+    "insuranceType": "contracted",
+    "title": "Ambulancia klinickej psychológie – PhDr. Etela Mišaničová",
+    "address": "Poliklinika Šustekova, Šustekova 2, Bratislava",
+    "audience": "adults",
+    "phone": "+421918875961",
+    "email": "misanicova@centrum.sk",
+    "href": "https://www.klinickapsychologia.sk/",
+    "price": {
+      "sk": "Cenník si overte v ambulancii",
+      "en": "Confirm the fee with the clinic"
+    },
+    "insurance": {
+      "sk": "Uvádza zmluvy s VšZP, Dôvera a Union; konkrétny výkon si overte",
+      "en": "Lists VšZP, Dôvera and Union contracts; confirm coverage for the service"
+    },
+    "details": {
+      "sk": "Ambulancia klinickej psychológie. Jej web uvádza psychodiagnostiku, nie však osobitne ADHD; rozsah vyšetrenia si potvrďte pri objednaní.",
+      "en": "Clinical psychology practice. Its website lists psychological assessment, but not ADHD specifically; confirm the assessment scope when booking."
+    },
+    "sourceLabel": {
+      "sk": "Web a kontakt ambulancie",
+      "en": "Clinic website and contact"
+    },
+    "origin": "community",
+    "coordinates": [
+      48.128457,
+      17.1238464
+    ]
+  },
+  {
+    "id": "community-psychokonzult",
+    "city": "Bratislava",
+    "regionId": 1,
+    "serviceMode": "inPerson",
+    "insuranceType": "unknown",
+    "title": "PsychoKonzult – klinická psychológia",
+    "address": "Družstevná 2 (vchod Vajnorská 8/A), Bratislava",
+    "audience": "adults",
+    "phone": "+421905480700",
+    "email": "info@psychokonzult.sk",
+    "href": "https://www.psychokonzult.sk/kontakt/",
+    "price": {
+      "sk": "Cenník psychodiagnostiky si overte u pracoviska",
+      "en": "Confirm psychological assessment fees"
+    },
+    "insurance": {
+      "sk": "Úhradu si overte u pracoviska a poisťovne",
+      "en": "Confirm coverage with provider and insurer"
+    },
+    "details": {
+      "sk": "Pracovisko poskytuje klinickú psychológiu a psychodiagnostiku. Konkrétnu diagnostiku ADHD ani jej cenu si potvrďte priamo pri objednaní.",
+      "en": "The clinic provides clinical psychology and psychological assessment. Confirm ADHD assessment and its fee directly when booking."
+    },
+    "sourceLabel": {
+      "sk": "Web a kontakt pracoviska",
+      "en": "Provider website and contact"
+    },
+    "origin": "community",
+    "coordinates": [
+      48.1594245,
+      17.1301112
+    ]
+  },
+  {
+    "id": "community-psychocentrum-presov",
+    "city": "Prešov",
+    "regionId": 7,
+    "serviceMode": "inPerson",
+    "insuranceType": "unknown",
+    "title": "Psychocentrum Prešov – klinická psychológia a EEG biofeedback",
+    "address": "Vajanského 21, Prešov",
+    "audience": "both",
+    "phone": "+421517703773",
+    "email": "psychocentrum@psychocentrum.sk",
+    "href": "https://www.psychocentrum.sk/",
+    "price": {
+      "sk": "Aktuálnu cenu si overte v centre",
+      "en": "Confirm current fees with the centre"
+    },
+    "insurance": {
+      "sk": "Úhradu poisťovňou si overte v centre",
+      "en": "Confirm insurance coverage with the centre"
+    },
+    "details": {
+      "sk": "Pracovisko uvádza ambulanciu klinickej a dopravnej psychológie a EEG biofeedback centrum. Diagnostiku ADHD uviedli respondenti dotazníka; konkrétny rozsah, vekové hranice a cenu si potvrďte priamo v centre.",
+      "en": "The provider lists clinical and traffic psychology services and an EEG biofeedback centre. ADHD assessment was reported by survey respondents; confirm the exact scope, age range and fee directly with the centre."
+    },
+    "sourceLabel": {
+      "sk": "Web a kontakt pracoviska",
+      "en": "Provider website and contact"
+    },
+    "origin": "community",
+    "coordinates": [
+      48.9956368,
+      21.2472838
+    ]
+  }
+]
