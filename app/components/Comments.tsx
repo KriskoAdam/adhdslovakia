@@ -1,7 +1,7 @@
 "use client";
 
 import Giscus from "@giscus/react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { CONSENT_EVENT, CONSENT_KEY, type PrivacyConsent } from "./CookieConsent";
 
 type Props = {
@@ -9,11 +9,27 @@ type Props = {
   translationKey: string;
 };
 
+const THEME_CHANGE_EVENT = "adhd-theme-change";
+
+function subscribeToTheme(callback: () => void) {
+  window.addEventListener(THEME_CHANGE_EVENT, callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    window.removeEventListener(THEME_CHANGE_EVENT, callback);
+    window.removeEventListener("storage", callback);
+  };
+}
+
+function getThemeSnapshot(): "dark" | "light" {
+  return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+}
+
 export default function Comments({
   locale,
   translationKey,
 }: Props) {
   const [allowed, setAllowed] = useState(false);
+  const siteTheme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, () => "light" as const);
   useEffect(() => {
     const read = () => {
       try {
@@ -49,7 +65,7 @@ export default function Comments({
         reactionsEnabled="1"
         emitMetadata="0"
         inputPosition="bottom"
-        theme="preferred_color_scheme"
+        theme={siteTheme}
         lang="en"
       />
       )}
