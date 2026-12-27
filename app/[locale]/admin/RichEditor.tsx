@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useEditor, EditorContent } from "@tiptap/react";
-import { BubbleMenu } from "@tiptap/react/menus";
 import StarterKit from "@tiptap/starter-kit";
 import Image from "@tiptap/extension-image";
 import Placeholder from "@tiptap/extension-placeholder";
@@ -17,6 +16,7 @@ export default function RichEditor({ value, onChange, onUpload }: {
   onUpload: (file: File, cb: (url: string) => void) => void;
 }) {
   const [plus, setPlus] = useState(false);
+  const [kb, setKb] = useState(0);
   const fileRef = useRef<HTMLInputElement>(null);
   const last = useRef(value);
 
@@ -33,7 +33,7 @@ export default function RichEditor({ value, onChange, onUpload }: {
     content: value,
     editorProps: {
       attributes: {
-        class: "rich-editor min-h-[62dvh] px-0 py-3 text-[17px] leading-[1.75] text-gray-900 outline-none",
+        class: "rich-editor min-h-[62dvh] px-0 pt-3 pb-28 text-[17px] leading-[1.75] text-gray-900 outline-none",
         autocapitalize: "sentences",
         autocorrect: "on",
         spellcheck: "true",
@@ -53,6 +53,16 @@ export default function RichEditor({ value, onChange, onUpload }: {
       editor.commands.setContent(value);
     }
   }, [value, editor]);
+
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const update = () => setKb(Math.max(0, window.innerHeight - vv.height - vv.offsetTop));
+    update();
+    vv.addEventListener("resize", update);
+    vv.addEventListener("scroll", update);
+    return () => { vv.removeEventListener("resize", update); vv.removeEventListener("scroll", update); };
+  }, []);
 
   if (!editor) return <div className="min-h-[62dvh] py-3 text-gray-400">Načítavam editor…</div>;
 
@@ -76,6 +86,7 @@ export default function RichEditor({ value, onChange, onUpload }: {
   return (
     <div className="relative">
       <style>{`
+        .rich-editor,.rich-editor:focus,.rich-editor:focus-visible,.ProseMirror,.ProseMirror:focus{outline:none!important;border:none!important;box-shadow:none!important}
         .rich-editor p{margin:.65em 0}
         .rich-editor h1{font-size:28px;font-weight:800;line-height:1.25;margin:.8em 0 .4em}
         .rich-editor h2{font-size:23px;font-weight:800;line-height:1.3;margin:1em 0 .4em}
@@ -92,37 +103,33 @@ export default function RichEditor({ value, onChange, onUpload }: {
         .rich-editor p.is-editor-empty:first-child::before{content:attr(data-placeholder);color:#9ca3af;float:left;pointer-events:none;height:0}
       `}</style>
 
-      <BubbleMenu editor={editor} className="flex max-w-[94vw] flex-wrap gap-0.5 rounded-2xl bg-gray-900 p-1.5 shadow-xl">
-        <button className={act(editor.isActive("bold"))} onMouseDown={run(() => editor.chain().focus().toggleBold().run())}><b>B</b></button>
-        <button className={act(editor.isActive("italic"))} onMouseDown={run(() => editor.chain().focus().toggleItalic().run())}><i>I</i></button>
-        <button className={act(editor.isActive("heading", { level: 2 }))} onMouseDown={run(() => editor.chain().focus().toggleHeading({ level: 2 }).run())}>H2</button>
-        <button className={act(editor.isActive("heading", { level: 3 }))} onMouseDown={run(() => editor.chain().focus().toggleHeading({ level: 3 }).run())}>H3</button>
-        <button className={act(editor.isActive("blockquote"))} onMouseDown={run(() => editor.chain().focus().toggleBlockquote().run())}>❝</button>
-        <button className={act(editor.isActive("bulletList"))} onMouseDown={run(() => editor.chain().focus().toggleBulletList().run())}>•≡</button>
-        <button className={act(editor.isActive("link"))} onMouseDown={run(() => {
-          const prev = editor.getAttributes("link").href || "";
-          const url = prompt("Adresa odkazu:", prev);
-          if (url === null) return;
-          if (!url) editor.chain().focus().unsetLink().run();
-          else editor.chain().focus().setLink({ href: url }).run();
-        })}>🔗</button>
-      </BubbleMenu>
-
       <EditorContent editor={editor} />
 
-      <div className="sticky z-20 mt-2 flex items-center gap-2" style={{ bottom: "max(env(safe-area-inset-bottom), 0.75rem)" }}>
-        <button aria-label="Vložiť" onClick={() => setPlus(!plus)}
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-green-700 text-2xl font-bold text-white shadow-lg active:scale-95">
-          {plus ? "×" : "+"}
-        </button>
+      <div className="fixed left-2 right-2 z-30" style={{ bottom: kb > 0 ? kb + 8 : "max(env(safe-area-inset-bottom), 0.5rem)" }}>
         {plus && (
-          <div className="flex flex-wrap gap-1.5 rounded-2xl border border-gray-200 bg-white p-2 shadow-xl">
+          <div className="mb-2 flex flex-wrap gap-1.5 rounded-3xl border border-gray-200 bg-white p-2 shadow-xl">
             {[["h2", "H2 Nadpis"], ["h3", "H3 Podnadpis"], ["image", "📷 Obrázok"], ["quote", "❝ Citát"], ["list", "• Zoznam"], ["numbered", "1. Číslovaný"], ["divider", "― Deliaca čiara"]].map(([k, label]) => (
               <button key={k} onMouseDown={(e) => { e.preventDefault(); slash(k); }}
                 className="rounded-xl bg-gray-100 px-3 py-2.5 font-semibold text-gray-800 active:bg-green-100">{label}</button>
             ))}
           </div>
         )}
+        <div className="flex items-center justify-between gap-0.5 overflow-x-auto rounded-full bg-gray-900/95 px-2 py-1.5 shadow-xl backdrop-blur">
+          <button aria-label="Vložiť" onMouseDown={(e) => { e.preventDefault(); setPlus(!plus); }} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-700 text-xl font-bold text-white">{plus ? "×" : "+"}</button>
+          <button className={act(editor.isActive("bold"))} onMouseDown={run(() => editor.chain().focus().toggleBold().run())}><b>B</b></button>
+          <button className={act(editor.isActive("italic"))} onMouseDown={run(() => editor.chain().focus().toggleItalic().run())}><i>I</i></button>
+          <button className={act(editor.isActive("heading", { level: 2 }))} onMouseDown={run(() => editor.chain().focus().toggleHeading({ level: 2 }).run())}>H2</button>
+          <button className={act(editor.isActive("heading", { level: 3 }))} onMouseDown={run(() => editor.chain().focus().toggleHeading({ level: 3 }).run())}>H3</button>
+          <button className={act(editor.isActive("blockquote"))} onMouseDown={run(() => editor.chain().focus().toggleBlockquote().run())}>❝</button>
+          <button className={act(editor.isActive("bulletList"))} onMouseDown={run(() => editor.chain().focus().toggleBulletList().run())}>•≡</button>
+          <button className={act(editor.isActive("link"))} onMouseDown={run(() => {
+            const prev = editor.getAttributes("link").href || "";
+            const url = prompt("Adresa odkazu:", prev);
+            if (url === null) return;
+            if (!url) editor.chain().focus().unsetLink().run();
+            else editor.chain().focus().setLink({ href: url }).run();
+          })}>🔗</button>
+        </div>
       </div>
 
       <input ref={fileRef} type="file" accept="image/*" className="hidden"
