@@ -33,7 +33,7 @@ export default function RichEditor({ value, onChange, onUpload }: {
     content: value,
     editorProps: {
       attributes: {
-        class: "rich-editor min-h-[50vh] px-1 py-3 text-[17px] leading-[1.75] text-gray-900 outline-none",
+        class: "rich-editor min-h-[62dvh] px-0 py-3 text-[17px] leading-[1.75] text-gray-900 outline-none",
         autocapitalize: "sentences",
         autocorrect: "on",
         spellcheck: "true",
@@ -54,7 +54,7 @@ export default function RichEditor({ value, onChange, onUpload }: {
     }
   }, [value, editor]);
 
-  if (!editor) return <div className="min-h-[50vh] py-3 text-gray-400">Načítavam editor…</div>;
+  if (!editor) return <div className="min-h-[62dvh] py-3 text-gray-400">Načítavam editor…</div>;
 
   const btn = "rounded-lg px-3 py-2 text-[15px] font-semibold text-white active:bg-gray-600";
   const act = (on: boolean) => `${btn} ${on ? "bg-green-600" : ""}`;
@@ -110,7 +110,7 @@ export default function RichEditor({ value, onChange, onUpload }: {
 
       <EditorContent editor={editor} />
 
-      <div className="sticky bottom-3 z-20 mt-2 flex items-center gap-2">
+      <div className="sticky z-20 mt-2 flex items-center gap-2" style={{ bottom: "max(env(safe-area-inset-bottom), 0.75rem)" }}>
         <button aria-label="Vložiť" onClick={() => setPlus(!plus)}
           className="flex h-12 w-12 items-center justify-center rounded-full bg-green-700 text-2xl font-bold text-white shadow-lg active:scale-95">
           {plus ? "×" : "+"}

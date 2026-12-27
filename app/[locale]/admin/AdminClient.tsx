@@ -29,12 +29,17 @@ export default function AdminClient() {
   const [search, setSearch] = useState("");
   const [words, setWords] = useState(0);
   const [savedAt, setSavedAt] = useState("");
+  const [showMeta, setShowMeta] = useState(false);
 
   const load = async () => {
     const d = await (await fetch("/api/admin")).json();
     setState(d);
     if (d.authed) { setVideos(d.videos || []); setCentres(d.centres || []); setListings(d.listings || []); }
   };
+  useEffect(() => {
+    document.body.style.overflow = article ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [article]);
   useEffect(() => {
     load();
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("/admin-sw.js").catch(() => {});
@@ -77,6 +82,57 @@ export default function AdminClient() {
   };
   const articles: Any[] = state.articles || [];
   const filtered = articles.filter((a) => (a.title + a.slug).toLowerCase().includes(search.toLowerCase()));
+
+
+  if (tab === "clanky" && article) return (
+    <main className="fixed inset-0 z-50 flex flex-col bg-[#f2f5f1] text-gray-900" style={{ height: "100dvh" }}>
+      <header className="flex items-center gap-2 border-b border-gray-200 bg-[#f2f5f1]/95 px-3 pb-2 backdrop-blur" style={{ paddingTop: "max(env(safe-area-inset-top), 0.5rem)" }}>
+        <button aria-label="Späť na články" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-xl font-bold shadow-sm" onClick={() => setArticle(null)}>←</button>
+        <div className="flex shrink-0 overflow-hidden rounded-full bg-gray-200 p-1">
+          {["sk", "en"].map((l) => <button key={l} onClick={() => setArticle({ ...article, locale: l })} className={`rounded-full px-3 py-1.5 text-sm font-bold uppercase ${article.locale === l ? "bg-green-700 text-white" : "text-gray-600"}`}>{l}</button>)}
+        </div>
+        <span className="min-w-0 flex-1 truncate text-center text-xs text-gray-500">{savedAt ? `Koncept ${savedAt}` : ""}</span>
+        <button aria-label="Nastavenia článku" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-lg shadow-sm" onClick={() => setShowMeta(!showMeta)}>⚙️</button>
+        <button className="shrink-0 rounded-full bg-green-700 px-4 py-2.5 font-bold text-white active:scale-[.98]" onClick={() => run(async () => { await api({ action: "saveArticle", article }); try { localStorage.removeItem(draftKey); } catch {} }, "Uložené ✓")}>Uložiť</button>
+      </header>
+      {msg && <p className="mx-3 mt-2 rounded-xl bg-green-100 p-2.5 text-center text-sm font-semibold">{msg}</p>}
+      {showMeta && (
+        <section className="max-h-[55dvh] shrink-0 overflow-y-auto border-b border-gray-200 bg-white px-4 py-3">
+          <div className="mx-auto grid max-w-2xl gap-3">
+            <label className="text-sm font-semibold">Adresa článku (slug)<input className={input} value={article.slug} onChange={(e) => setArticle({ ...article, slug: slugify(e.target.value) })} /></label>
+            <div className="grid grid-cols-2 gap-2">
+              <label className="text-sm font-semibold">Dátum<input className={input} value={article.date} onChange={(e) => setArticle({ ...article, date: e.target.value })} /></label>
+              <label className="text-sm font-semibold">Kategória<select className={input} value={article.category} onChange={(e) => setArticle({ ...article, category: e.target.value })}>
+                {[["diagnosis", "Diagnóza"], ["myths", "Mýty"], ["medications", "Lieky"], ["research", "Výskum"], ["personal-story", "Osobný príbeh"], ["science", "Veda"], ["lifestyle", "Životný štýl"], ["interviews", "Rozhovory"], ["sources", "Zdroje"]].map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+              </select></label>
+            </div>
+            <label className="text-sm font-semibold">Spoločný kľúč SK+EN<input className={input} value={article.translationKey} onChange={(e) => setArticle({ ...article, translationKey: slugify(e.target.value) })} /></label>
+            <label className="text-sm font-semibold">Perex<textarea className={input} rows={3} value={article.excerpt} onChange={(e) => setArticle({ ...article, excerpt: e.target.value })} /></label>
+            <label className="text-sm font-semibold">Titulný obrázok<input className={input} value={article.coverImage || ""} placeholder="/images/…" onChange={(e) => setArticle({ ...article, coverImage: e.target.value })} /></label>
+            <label className={btn2 + " text-center"}>📷 Nahrať titulný obrázok<input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0], (url) => setArticle({ ...article, coverImage: url, ogImage: url }))} /></label>
+            {article.coverImage && <img src={article.coverImage} alt="" className="max-h-40 w-full rounded-2xl object-cover" />}
+            {article.oldSlug && <button className="rounded-xl bg-red-600 px-4 py-3 font-bold text-white" onClick={() => confirm("Naozaj zmazať tento článok?") && run(async () => { await api({ action: "deleteArticle", locale: article.locale, slug: article.oldSlug }); setArticle(null); await load(); }, "Článok zmazaný ✓")}>🗑 Zmazať článok</button>}
+          </div>
+        </section>
+      )}
+      <section className="min-h-0 flex-1 overflow-y-auto overscroll-contain" style={{ WebkitOverflowScrolling: "touch" }}>
+        <div className="mx-auto w-full max-w-2xl px-5 pb-6 pt-5">
+          <textarea rows={2} className="w-full resize-none border-none bg-transparent text-[32px] font-extrabold leading-[1.15] text-gray-900 outline-none placeholder:text-gray-300" placeholder="Názov článku" value={article.title} onChange={(e) => setArticle({ ...article, title: e.target.value, slug: article.oldSlug ? article.slug : slugify(e.target.value), translationKey: article.translationKey || slugify(e.target.value) })} />
+          <RichEditor value={article.body || ""} onUpload={upload} onChange={(md, w) => {
+            setWords(w);
+            setArticle((prev: Any) => {
+              const next = { ...prev, body: md, readTime: `${Math.max(1, Math.round(w / 200))} min čítania` };
+              try { localStorage.setItem(draftKey, JSON.stringify(next)); setSavedAt(new Date().toLocaleTimeString("sk-SK", { hour: "2-digit", minute: "2-digit" })); } catch {}
+              return next;
+            });
+          }} />
+        </div>
+      </section>
+      <footer className="shrink-0 border-t border-gray-200 bg-[#f2f5f1]/95 px-4 pt-2 text-center text-xs text-gray-500 backdrop-blur" style={{ paddingBottom: "max(env(safe-area-inset-bottom), 0.5rem)" }}>
+        {words} slov · {Math.max(1, Math.round(words / 200))} min čítania · označ text pre formátovanie, + pre obrázok
+      </footer>
+    </main>
+  );
 
   return (
     <main className="mx-auto max-w-3xl p-4 pb-24">
