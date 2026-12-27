@@ -4,7 +4,7 @@ date: 26.12.2026
 category: "medications"
 excerpt: 'Lysmi contains lisdexamfetamine, the active substance known from Elvanse. We explain how it works, who it is for, what the risks are, and why it belongs in specialist hands only.'
 readTime: '7 min read'
-coverImage: /images/lysmi-kapsuly.jpg
+coverImage: /images/lysmi-kapsuly.svg
 translationKey: "lysmi-adhd-medication"
 ---
 
@@ -12,7 +12,7 @@ translationKey: "lysmi-adhd-medication"
 
 **A medication called Lysmi is entering the European market. It is not a completely new active substance, but a generic version of lisdexamfetamine, which patients may know under the name Elvanse. What makes it interesting is how it works in the body: the capsule itself is not yet the active drug. Only the body gradually turns it into the substance that helps the brain with attention and impulsivity.**
 
-![Illustrative coloured Lysmi capsules in different strengths](/images/lysmi-kapsuly.jpg)
+![Illustrative coloured Lysmi capsules in different strengths](/images/lysmi-kapsuly.svg)
 
 *Illustrative image of capsules, not a photograph of the packaging.*
 

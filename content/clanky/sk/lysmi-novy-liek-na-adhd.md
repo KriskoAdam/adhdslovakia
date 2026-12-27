@@ -4,7 +4,7 @@ date: 26.12.2026
 category: "medications"
 excerpt: 'Lysmi obsahuje lisdexamfetamín, účinnú látku známu z lieku Elvanse. Vysvetľujeme, ako funguje, pre koho je určený, aké má riziká a prečo patrí len do rúk špecialistu.'
 readTime: 7 min čítania
-coverImage: /images/lysmi-kapsuly.jpg
+coverImage: /images/lysmi-kapsuly.svg
 translationKey: "lysmi-adhd-medication"
 ---
 
@@ -12,7 +12,7 @@ translationKey: "lysmi-adhd-medication"
 
 **Na európsky trh prichádza liek Lysmi. Nejde o úplne novú účinnú látku, ale o generickú verziu lisdexamfetamínu, ktorý pacienti poznajú napríklad pod názvom Elvanse. Zaujímavý je najmä spôsob, akým v tele funguje: kapsula sama osebe ešte nie je účinný liek. Až organizmus z nej postupne vytvorí látku, ktorá pomáha mozgu s pozornosťou a impulzivitou.**
 
-![Ilustračné farebné kapsuly lieku Lysmi v rôznych silách](/images/lysmi-kapsuly.jpg)
+![Ilustračné farebné kapsuly lieku Lysmi v rôznych silách](/images/lysmi-kapsuly.svg)
 
 *Ilustračný obrázok kapsúl, nie fotografia balenia.*
 
