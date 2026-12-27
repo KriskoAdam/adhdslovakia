@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+const RichEditor = dynamic(() => import("./RichEditor"), { ssr: false });
 
 type Any = Record<string, any>;
 const input = "w-full rounded-xl border border-gray-300 bg-white px-3 py-3 text-base text-gray-900";
@@ -15,21 +17,6 @@ async function api(body: Any) {
 }
 const slugify = (s: string) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
 
-function preview(md: string) {
-  const esc = md.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  return esc.split("\n").map((l) => {
-    let h = l.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>")
-      .replace(/!\[(.*?)\]\((.*?)\)/g, '<img alt="$1" src="$2" style="max-width:100%;border-radius:12px"/>')
-      .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" style="color:#15803d;text-decoration:underline">$1</a>');
-    if (h.startsWith("### ")) return `<h3 style="font-size:20px;font-weight:800;margin:14px 0 6px">${h.slice(4)}</h3>`;
-    if (h.startsWith("## ")) return `<h2 style="font-size:24px;font-weight:800;margin:18px 0 8px">${h.slice(3)}</h2>`;
-    if (h.startsWith("# ")) return `<h1 style="font-size:28px;font-weight:800;margin:18px 0 8px">${h.slice(2)}</h1>`;
-    if (h.startsWith("- ")) return `<li style="margin-left:20px">${h.slice(2)}</li>`;
-    if (h.startsWith("> ")) return `<blockquote style="border-left:4px solid #16a34a;padding-left:12px;color:#555">${h.slice(2)}</blockquote>`;
-    return h.trim() ? `<p style="margin:8px 0;line-height:1.6">${h}</p>` : "";
-  }).join("");
-}
-
 export default function AdminClient() {
   const [state, setState] = useState<Any | null>(null);
   const [pw, setPw] = useState("");
@@ -40,7 +27,8 @@ export default function AdminClient() {
   const [centres, setCentres] = useState<Any[]>([]);
   const [listings, setListings] = useState<Any[]>([]);
   const [search, setSearch] = useState("");
-  const bodyRef = useRef<HTMLTextAreaElement>(null);
+  const [words, setWords] = useState(0);
+  const [savedAt, setSavedAt] = useState("");
 
   const load = async () => {
     const d = await (await fetch("/api/admin")).json();
@@ -73,20 +61,20 @@ export default function AdminClient() {
     </main>
   );
 
-  const insert = (before: string, after = "", placeholder = "text") => {
-    const ta = bodyRef.current; if (!ta || !article) return;
-    const { selectionStart: s, selectionEnd: e, value } = ta;
-    const sel = value.slice(s, e) || placeholder;
-    const next = value.slice(0, s) + before + sel + after + value.slice(e);
-    setArticle({ ...article, body: next });
-    setTimeout(() => { ta.focus(); ta.setSelectionRange(s + before.length, s + before.length + sel.length); }, 0);
-  };
   const upload = async (file: File, cb: (url: string) => void) => run(async () => {
     const data = await new Promise<string>((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(file); });
     const d = await api({ action: "uploadImage", name: file.name, data });
     cb(d.url);
   }, "Obrázok nahraný ✓ (na webe po redeployi, ~1 min)");
 
+  const draftKey = article ? `adhd-draft-${article.locale}-${article.oldSlug || "novy"}` : "";
+  const openArticle = (a: Any) => {
+    try {
+      const d = localStorage.getItem(`adhd-draft-${a.locale}-${a.oldSlug || "novy"}`);
+      if (d) { const parsed = JSON.parse(d); if (parsed.body && parsed.body !== a.body && confirm("Našiel som neuložený koncept z tohto telefónu. Obnoviť ho?")) { setArticle({ ...a, ...parsed }); return; } }
+    } catch {}
+    setArticle(a);
+  };
   const articles: Any[] = state.articles || [];
   const filtered = articles.filter((a) => (a.title + a.slug).toLowerCase().includes(search.toLowerCase()));
 
@@ -107,11 +95,11 @@ export default function AdminClient() {
 
       {tab === "clanky" && !article && (
         <section>
-          <button className={`${btn} mb-3 w-full`} onClick={() => setArticle({ locale: "sk", slug: "", title: "", date: new Date().toLocaleDateString("sk-SK"), category: "science", excerpt: "", readTime: "4 min čítania", coverImage: "", ogImage: "", translationKey: "", body: "" })}>+ Nový článok</button>
+          <button className={`${btn} mb-3 w-full`} onClick={() => openArticle({ locale: "sk", slug: "", title: "", date: new Date().toLocaleDateString("sk-SK"), category: "science", excerpt: "", readTime: "4 min čítania", coverImage: "", ogImage: "", translationKey: "", body: "" })}>+ Nový článok</button>
           <input className={`${input} mb-3`} placeholder="Hľadať článok…" value={search} onChange={(e) => setSearch(e.target.value)} />
           <div className="grid gap-2">
             {filtered.map((a) => (
-              <button key={a.locale + a.slug} className={`${card} text-left`} onClick={() => setArticle({ ...a, oldSlug: a.slug })}>
+              <button key={a.locale + a.slug} className={`${card} text-left`} onClick={() => openArticle({ ...a, oldSlug: a.slug })}>
                 <span className="mr-2 rounded bg-green-100 px-2 py-1 text-xs font-bold uppercase">{a.locale}</span>
                 <b>{a.title}</b>
                 <div className="text-sm text-gray-500">{a.date} · kľúč: {a.translationKey || "—"}</div>
@@ -127,7 +115,7 @@ export default function AdminClient() {
           <div className="grid grid-cols-2 gap-2">
             {["sk", "en"].map((l) => <button key={l} onClick={() => setArticle({ ...article, locale: l })} className={`rounded-xl py-3 font-bold ${article.locale === l ? "bg-green-700 text-white" : "bg-white border"}`}>{l === "sk" ? "🇸🇰 Slovensky" : "🇬🇧 English"}</button>)}
           </div>
-          <label>Názov<input className={input} value={article.title} onChange={(e) => setArticle({ ...article, title: e.target.value, slug: article.oldSlug ? article.slug : slugify(e.target.value), translationKey: article.translationKey || slugify(e.target.value) })} /></label>
+          <input className="w-full border-none bg-transparent px-1 py-2 text-[30px] font-extrabold leading-tight text-gray-900 outline-none placeholder:text-gray-300" placeholder="Názov článku" value={article.title} onChange={(e) => setArticle({ ...article, title: e.target.value, slug: article.oldSlug ? article.slug : slugify(e.target.value), translationKey: article.translationKey || slugify(e.target.value) })} />
           <label>Adresa článku (slug)<input className={input} value={article.slug} onChange={(e) => setArticle({ ...article, slug: slugify(e.target.value) })} /></label>
           <div className="grid grid-cols-2 gap-2">
             <label>Dátum<input className={input} value={article.date} onChange={(e) => setArticle({ ...article, date: e.target.value })} /></label>
@@ -143,19 +131,19 @@ export default function AdminClient() {
           <label className={btn2 + " text-center"}>📷 Nahrať titulný obrázok<input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0], (url) => setArticle({ ...article, coverImage: url, ogImage: url }))} /></label>
           {article.coverImage && <img src={article.coverImage} alt="" className="max-h-48 w-full rounded-2xl object-cover" />}
 
-          <div className="sticky top-20 z-10 flex flex-wrap gap-1 rounded-2xl bg-gray-900 p-2 text-white">
-            <button className="rounded-lg bg-gray-700 px-3 py-2 font-bold" onClick={() => insert("\n## ", "\n", "Nadpis")}>H2</button>
-            <button className="rounded-lg bg-gray-700 px-3 py-2 font-bold" onClick={() => insert("\n### ", "\n", "Podnadpis")}>H3</button>
-            <button className="rounded-lg bg-gray-700 px-3 py-2 font-extrabold" onClick={() => insert("**", "**")}>B</button>
-            <button className="rounded-lg bg-gray-700 px-3 py-2 italic" onClick={() => insert("*", "*")}>I</button>
-            <button className="rounded-lg bg-gray-700 px-3 py-2" onClick={() => insert("\n- ", "", "položka")}>• Zoznam</button>
-            <button className="rounded-lg bg-gray-700 px-3 py-2" onClick={() => insert("\n> ", "", "citát")}>Citát</button>
-            <button className="rounded-lg bg-gray-700 px-3 py-2" onClick={() => { const u = prompt("Adresa odkazu:"); if (u) insert("[", `](${u})`, "odkaz"); }}>🔗 Odkaz</button>
-            <label className="rounded-lg bg-gray-700 px-3 py-2">📷 Obrázok<input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0], (url) => insert(`\n![Obrázok](${url})\n`))} /></label>
+          <div className="rounded-2xl border border-gray-200 bg-white px-3 py-1 shadow-sm">
+            <RichEditor value={article.body || ""} onUpload={upload} onChange={(md, w) => {
+              setWords(w);
+              setArticle((prev: Any) => {
+                const next = { ...prev, body: md, readTime: `${Math.max(1, Math.round(w / 200))} min čítania` };
+                try { localStorage.setItem(draftKey, JSON.stringify(next)); setSavedAt(new Date().toLocaleTimeString("sk-SK", { hour: "2-digit", minute: "2-digit" })); } catch {}
+                return next;
+              });
+            }} />
           </div>
-          <textarea ref={bodyRef} className={`${input} min-h-[45vh] leading-relaxed`} value={article.body} onChange={(e) => setArticle({ ...article, body: e.target.value })} placeholder="Text článku… Označ text a ťukni B alebo H2." />
-          <details className={card}><summary className="font-bold">👀 Náhľad</summary><div dangerouslySetInnerHTML={{ __html: preview(article.body || "") }} /></details>
-          <button className={`${btn} w-full py-4 text-lg`} onClick={() => run(async () => { await api({ action: "saveArticle", article }); }, "Článok uložený ✓ Na webe po redeployi (~1 min).")}>💾 Uložiť článok</button>
+          <p className="text-center text-sm text-gray-500">{words} slov · {Math.max(1, Math.round(words / 200))} min čítania{savedAt ? ` · koncept uložený v telefóne ${savedAt}` : ""}</p>
+          <p className="text-center text-sm text-gray-400">Označ text prstom a objaví sa ponuka: tučné, nadpis, citát… Ťukni + pre obrázok.</p>
+          <button className={`${btn} w-full py-4 text-lg`} onClick={() => run(async () => { await api({ action: "saveArticle", article }); try { localStorage.removeItem(draftKey); } catch {} }, "Článok uložený ✓ Na webe po redeployi (~1 min).")}>💾 Uložiť článok</button>
           {article.oldSlug && <button className="rounded-xl bg-red-600 px-4 py-3 font-bold text-white" onClick={() => confirm("Naozaj zmazať tento článok?") && run(async () => { await api({ action: "deleteArticle", locale: article.locale, slug: article.oldSlug }); setArticle(null); await load(); }, "Článok zmazaný ✓")}>🗑 Zmazať článok</button>}
         </section>
       )}
