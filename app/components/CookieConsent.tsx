@@ -29,7 +29,13 @@ export default function CookieConsent({ locale }: Props) {
         setConsent({ analytics: false, ads: false, external: false });
       }
     });
-    const reopen = () => setEditing(true);
+    const reopen = () => {
+      try {
+        const saved = localStorage.getItem(CONSENT_KEY);
+        if (saved) setDraft(JSON.parse(saved) as PrivacyConsent);
+      } catch {}
+      setEditing(true);
+    };
     window.addEventListener("open-privacy-settings", reopen);
     return () => window.removeEventListener("open-privacy-settings", reopen);
   }, []);
@@ -48,9 +54,6 @@ export default function CookieConsent({ locale }: Props) {
         <Script id="google-adsense" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6150590591009223" crossOrigin="anonymous" strategy="afterInteractive" />
       )}
       {consent?.analytics && <Analytics />}
-      {consent && <button type="button" onClick={() => { setDraft(consent); setEditing(true); }} className="privacy-settings-trigger">
-        {en ? "Privacy settings" : "Nastavenia súkromia"}
-      </button>}
       {(consent === null || editing) && (
         <section className="privacy-consent" role="dialog" aria-modal="false" aria-labelledby="privacy-consent-title">
           <h2 id="privacy-consent-title">{en ? "Your privacy choices" : "Vaše nastavenia súkromia"}</h2>

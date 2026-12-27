@@ -6,6 +6,7 @@ import "leaflet/dist/leaflet.css";
 import Script from "next/script";
 import SplashScreen from "../SplashScreen";
 import CookieConsent from "../components/CookieConsent";
+import PrivacySettingsButton from "../components/PrivacySettingsButton";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 
@@ -108,6 +109,8 @@ export default async function RootLayout({
             <a className="underline underline-offset-2 hover:text-green-500" href={`/${locale}/ochrana-sukromia`}>
               {locale === "en" ? "Privacy and cookies policy" : "Ochrana súkromia a cookies"}
             </a>
+            <span aria-hidden="true">·</span>
+            <PrivacySettingsButton locale={locale === "en" ? "en" : "sk"} />
             <span aria-hidden="true">·</span>
             <a
               className="underline underline-offset-2 decoration-[var(--border-color)] hover:text-[var(--text-secondary)]"

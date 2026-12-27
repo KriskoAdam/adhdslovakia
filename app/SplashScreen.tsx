@@ -42,19 +42,19 @@ export default function SplashScreen() {
 
   return (
     <div
-      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#0a0a0a] transition-opacity duration-300 ${
+      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#f2f5f1] transition-opacity duration-300 ${
         visible ? "opacity-100" : "opacity-0"
       }`}
     >
-      <div className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#f0ede6]">
+      <div className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#17211a]">
         ADHD<span className="text-green-400">.</span>Slovakia
       </div>
 
       {/* Jednoduchý loading indikátor - tri bodky, ktoré postupne pulzujú */}
       <div className="flex gap-1.5 mt-5">
-        <span className="w-2 h-2 rounded-full bg-green-400 animate-bounce [animation-delay:-0.3s]" />
-        <span className="w-2 h-2 rounded-full bg-green-400 animate-bounce [animation-delay:-0.15s]" />
-        <span className="w-2 h-2 rounded-full bg-green-400 animate-bounce" />
+        <span className="w-2 h-2 rounded-full bg-green-600 animate-bounce [animation-delay:-0.3s]" />
+        <span className="w-2 h-2 rounded-full bg-green-600 animate-bounce [animation-delay:-0.15s]" />
+        <span className="w-2 h-2 rounded-full bg-green-600 animate-bounce" />
       </div>
     </div>
   );
