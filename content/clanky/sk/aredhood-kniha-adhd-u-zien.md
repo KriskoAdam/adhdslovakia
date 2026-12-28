@@ -60,7 +60,7 @@ Práve osobný dôvod je na knihe cítiť. Nie je to ďalší zoznam príznakov,
 
 ## Formát, jazyk a cena
 
-A reD HooD je e-kniha vo formátoch PDF a EPUB, dostupná okrem iného v češtine a angličtine. Do 31. decembra 2026 platí zavádzacia cena 7,99 € (279 Kč), od 1. januára 2027 bude cena 9,99 € (349 Kč). Autor ponúka 90-dňovú záruku vrátenia peňazí, ak vám kniha nič nedá, a bezplatnú ukážku začiatku knihy na svojom webe.
+A reD HooD je e-kniha vo formátoch PDF a EPUB, dostupná okrem iného v češtine a angličtine. Do 31. decembra 2026 platí zavádzacia cena 11,75 € (279 Kč), od 1. januára 2027 bude cena 349 Kč. Autor ponúka 90-dňovú záruku vrátenia peňazí, ak vám kniha nič nedá, a bezplatnú ukážku začiatku knihy na svojom webe.
 
 **Objednajte si e-knihu A reD HooD ešte za zavádzaciu cenu:** [A reD HooD – kniha o ADHD u žien](https://aredhood.com/r/sqepm887)
 

@@ -60,7 +60,7 @@ That personal reason shows in the book. It is not another list of symptoms, but 
 
 ## Format, language, and price
 
-A reD HooD is an e-book in PDF and EPUB formats, available in English, Czech, Spanish, and Polish. The introductory price of €7.99 (279 CZK) applies until 31 December 2026; from 1 January 2027 the price will be €9.99 (349 CZK). The author offers a 90-day money-back guarantee if the book gives you nothing, and a free sample of the opening on his website.
+A reD HooD is an e-book in PDF and EPUB formats, available in English, Czech, Spanish, and Polish. The introductory price of €11.75 (279 CZK) applies until 31 December 2026; from 1 January 2027 the price will be 349 CZK. The author offers a 90-day money-back guarantee if the book gives you nothing, and a free sample of the opening on his website.
 
 **Get the A reD HooD e-book at the introductory price:** [A reD HooD – a book about ADHD in women](https://aredhood.com/r/sqepm887)
 
