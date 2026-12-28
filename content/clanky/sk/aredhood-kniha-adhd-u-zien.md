@@ -11,7 +11,7 @@ translationKey: "aredhood-book-women"
 
 # A reD HooD: kniha o ADHD u žien, ktoré na diagnózu čakali do dospelosti
 
-**Partnerská spolupráca / reklama:** Tento článok vznikol v rámci partnerskej spolupráce s autorom knihy. Ak si knihu kúpite cez odkaz v článku, ADHD Slovakia z predaja získa províziu. Cena pre vás sa tým nemení.
+**Reklama – partnerská spolupráca.**
 
 Mnohé ženy sa o svojom ADHD dozvedia až v dospelosti. Často po rokoch, počas ktorých počúvali, že sú len neporiadne, príliš citlivé, lenivé alebo že sa jednoducho málo snažia. Diagnóza potom neprinesie len úľavu. Prináša aj otázky: Prečo sa mi to deje? Prečo mi bežné rady nefungujú? A čo mám robiť teraz?
 

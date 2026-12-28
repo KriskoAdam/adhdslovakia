@@ -11,7 +11,7 @@ translationKey: "aredhood-book-women"
 
 # A reD HooD: A Book About ADHD in Women Diagnosed as Adults
 
-**Partner collaboration / advertisement:** This article was created as part of a partner collaboration with the book's author. If you buy the book through the link in this article, ADHD Slovakia earns a commission. The price for you does not change.
+**Advertisement – partner collaboration.**
 
 Many women only learn about their ADHD as adults. Often after years of being told they are just messy, too sensitive, lazy, or simply not trying hard enough. A diagnosis then brings more than relief. It also brings questions: Why is this happening to me? Why don't the usual advice and planners work for me? And what do I do now?
 
