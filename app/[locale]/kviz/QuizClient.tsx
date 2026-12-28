@@ -175,7 +175,7 @@ export default function QuizClient({ locale }: { locale: QuizLocale }) {
     setProgress((previous) => {
       if (previous.question < 19) return { ...previous, question: previous.question + 1, selected: null };
       if (previous.level < quizLevels.length - 1) return { ...previous, level: previous.level + 1, question: 0, selected: null };
-      return { ...previous, finished: true };
+      return { ...previous, selected: null, finished: true };
     });
   }, []);
 
@@ -294,7 +294,7 @@ export default function QuizClient({ locale }: { locale: QuizLocale }) {
           </section>
         )}
       </div>
-      {progress.started && progress.selected !== null && !correct && <div className={styles.feedbackOverlay}>
+      {progress.started && !progress.finished && progress.selected !== null && !correct && <div className={styles.feedbackOverlay}>
         <section className={styles.feedbackModal} role="dialog" aria-modal="true" aria-labelledby="answer-feedback-title" aria-describedby="answer-feedback-description">
           <span className={styles.feedbackIcon} aria-hidden="true">💡</span>
           <p className={styles.feedbackEyebrow}>{copy.incorrect}</p>
