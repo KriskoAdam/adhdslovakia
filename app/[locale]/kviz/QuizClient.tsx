@@ -68,6 +68,11 @@ export default function QuizClient({ locale }: { locale: QuizLocale }) {
   const [installed, setInstalled] = useState(false);
   const [installMessage, setInstallMessage] = useState("");
   const audioRef = useRef<AudioContext | null>(null);
+  const resultRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (ready && progress.finished) resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [ready, progress.finished]);
 
   useEffect(() => {
     let cancelled = false;
@@ -237,7 +242,7 @@ export default function QuizClient({ locale }: { locale: QuizLocale }) {
             </div>
           </section>
         ) : progress.finished ? (
-          <section className={styles.resultCard} aria-live="polite">
+          <section ref={resultRef} className={styles.resultCard} aria-live="polite" style={{ scrollMarginTop: 24 }}>
             <div className={styles.resultIcon} aria-hidden="true">🏆</div>
             <p className={styles.eyebrow}><span />{copy.finalEyebrow}</p>
             <h1>{copy.finalTitle}</h1>

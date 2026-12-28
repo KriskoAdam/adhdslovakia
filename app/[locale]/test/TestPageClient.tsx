@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Nav from "../../components/Nav";
 import SiteIcon from "../../components/SiteIcon";
 import { useLocale, useTranslations } from "next-intl";
@@ -136,6 +136,11 @@ export default function TestPage() {
   const [answers, setAnswers] = useState<Record<string, AnswerValue>>({});
   const [step, setStep] = useState(0);
   const [isComplete, setIsComplete] = useState(false);
+  const resultRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (isComplete) resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [isComplete]);
 
   const scoreA = useMemo(
     () =>
@@ -406,7 +411,7 @@ export default function TestPage() {
                   </div>
                 ) : (
                   /* RESULTS */
-                  <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] p-6 md:p-10 flex flex-col justify-between gap-8 max-w-4xl mx-auto w-full min-w-0">
+                  <div ref={resultRef} className="scroll-mt-24 rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] p-6 md:p-10 flex flex-col justify-between gap-8 max-w-4xl mx-auto w-full min-w-0">
                     <div className="flex flex-col sm:flex-row items-start gap-5 min-w-0">
                       <div className="w-16 h-16 rounded-xl flex items-center justify-center text-3xl flex-shrink-0 border border-[var(--border-color)] bg-[var(--bg-secondary)]">
                         {result.title === t("results.positive.title")
